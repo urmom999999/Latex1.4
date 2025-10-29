@@ -1,0 +1,45 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx,float}
+\usepackage{hyperref}
+\graphicspath{{imagenes/}}
+\title{Actividad 1.4 Join Cafetería}
+\author{Álvaro Del Valle Fernández}
+
+\begin{document}
+
+\maketitle
+
+\section{Introducción}
+En este documento hablaré sobre la estructura de mi proyecto de de Cafetería con Joins usando javafx, la idea es crear un proyecto en el cual dos camareros gestionen multiples clientes como threads, el elemento fundamental es el uso del Join en este ejercicio.\\
+    Este sistema crea una espera para sincronizar los hilos correctamente, en este ejercicio veremos como funciona junto a una interfaz grafica muy simple.
+
+\section{Arquitectura}
+Dentro de este ejercicio tenemos varios elementos, un Cliente, Camarero y la Cola. El cliente y el camarero con threads y la cola es un elemento .java separado para administrar la cola de clientes.\\
+Existen formas mas sencillas de administrar la cola como por ejemplo añadirlo al Camarero.java pero fue la forma mas clara de realizar el ejercicio.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4in]{imagen0.png}
+\end{figure}
+Un elemento muy importante es que trate de que el cliente sea el que llama al camarero, intentando reducir el consumo de recursos al dejar al Camarero revisando cada milisegundo por un nuevo cliente.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4in]{imagen1.png}
+\end{figure}
+\section{Casos de uso}
+\subsection{Desde el punto del Cliente al Camarero}
+El cliente entra en la cafetería y tiene un tiempo limite, este revisa el estado del camarero, si esta ocupado el cliente se une a la cola, si el camarero esta libre y no existe cola notifica al camarero.\\
+Una vez que termine la cola y se le asigne el cliente al camarero, este realizará el pedido en un tiempo breve pero aleatorio.
+Si pasa demasiado tiempo, incluso en la propia cola, el cliente se puede marchar, si el camarero esta preparando pero pasa demasiado tiempo, este se marcha sin mas.\\
+Cuando todos los clientes son servidos o se marcharon, los camareros terminan de trabajar.
+
+\subsection{Desde el punto del usuario final del programa}
+El usuario simplemente tiene que hacer click en el boton verde y ver los resultados a tiempo real, estos son con elementos aleatorios por lo que cambian cada vez que le das al boton, este no puede ser pulsado de nuevo hasta que el proceso termine.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=4in]{imagen2.png}
+\end{figure}
+\section{Tecnologías usadas}
+Este proyecto fue realizado con Java, usando FXML,JavaFX para la interfaz gráfica principalmente para situar los elementos y tener una referencia visual. Use CSS debido a la cantidad de problemas que suelo tener con JavaFX, dandome cierto grado de seguridad y permitiendo usar fuentes de google mas interesantes, junto a imagenes de fondo.\\
+
+\end{document}
